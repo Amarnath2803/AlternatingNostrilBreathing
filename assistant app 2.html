@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alternate Nostril Breathing Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #004d40;
+      padding: 20px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      color: #b2dfdb;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover {
+      color: white;
+      text-decoration: underline;
+    }
+    main {
+      display: flex;
+      flex: 1;
+      padding: 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .sidebar {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      width: 280px;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+    .content {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      flex: 1;
+      min-width: 300px;
+      max-width: 800px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .toggle {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .toggle input {
+      margin-right: 10px;
+    }
+    #video-container {
+      position: relative;
+      margin-top: 20px;
+    }
+    video, canvas {
+      border-radius: 10px;
+      width: 100%;
+      max-width: 640px;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 12px 24px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    button:disabled {
+      background-color: #b2dfdb;
+      cursor: not-allowed;
+    }
+    .status {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+    .info-section {
+      margin-top: 40px;
+    }
+    .info-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card h3 {
+      margin-top: 0;
+    }
+    .card p {
+      flex: 1;
+    }
+    .resources, .faq {
+      margin-top: 40px;
+    }
+    .faq-item {
+      margin-bottom: 15px;
+    }
+    .faq-item h4 {
+      margin: 0;
+      cursor: pointer;
+      color: #00796b;
+    }
+    .faq-item p {
+      margin: 5px 0 0 0;
+      display: none; /* would be expanded in real site */
+    }
+    footer {
+      background: #e0f2f1;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: auto;
+    }
+    footer a {
+      color: #004d40;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Alternate Nostril Breathing Assistant</h1>
+  <p style="margin-top: 10px; font-weight: 400; max-width: 600px; margin-left: auto; margin-right: auto;">
+    Breathe better, live calmer. Use real-time guidance, posture tracking, and audio cues to enhance your pranayama practice.
+  </p>
+  <nav>
+    <a href="#practice">Practice</a>
+    <a href="#devices">Assistive Devices</a>
+    <a href="#resources">Resources</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+
+<main>
+
+  <!-- Sidebar Settings -->
+  <div class="sidebar">
+    <h2>🛠️ Settings</h2>
+
+    <label for="language">🌍 Language</label>
+    <select id="language">
+      <option value="en">🇬🇧 English</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+
+    <label for="duration">🕒 Session Duration (min)</label>
+    <input type="number" id="duration" placeholder="e.g., 5" min="1" max="60">
+
+    <label for="inhale">🌬️ Inhale Count (sec)</label>
+    <input type="number" id="inhale" placeholder="e.g., 4" min="1" max="10">
+
+    <label for="exhale">😮‍💨 Exhale Count (sec)</label>
+    <input type="number" id="exhale" placeholder="e.g., 4" min="1" max="10">
+
+    <div class="toggle">
+      <input type="checkbox" id="audioGuide" checked>
+      <label for="audioGuide">Enable Audio Guidance</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="eyeAlert" checked>
+      <label for="eyeAlert">Alert if Eyes Open</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="postureAlert" checked>
+      <label for="postureAlert">Posture Correction</label>
+    </div>
+
+    <div class="toggle">
+      <input type="checkbox" id="headNeckAlert" checked>
+      <label for="headNeckAlert">Head/Neck Movement Alert</label>
+    </div>
+
+    <label for="voice">🎙️ Voice / Gender of Voice</label>
+    <select id="voice">
+      <option value="female">Female Voice</option>
+      <option value="male">Male Voice</option>
+      <option value="neutral">Neutral Voice</option>
+    </select>
+  </div>
+
+  <!-- Main Practice Content -->
+  <div class="content" id="practice">
+    <h2>📷 Real‑Time Practice</h2>
+	<img src="C:\Users\vk280\Videos\Captures\Ascend to Higher Realms_ Awaken Your Chakras with this Ethereal Crystal Design - Google Chrome 20-09-2025 07_51_53.png" 
+	alt="Person meditating in a serene environment" 
+	style="max-width: 50%; border-radius: 12px; margin-top: 20px; ; transition: transform 0.0s;" 
+	onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+
+
+
+    <div class="controls">
+      <button id="start-btn">Start Session</button>
+      <button id="pause-btn" disabled>Pause</button>
+      <button id="stop-btn" disabled>Stop</button>
+    </div>
+
+    <div class="status">
+      <p id="status-text">Status: Waiting to start...</p>
+    </div>
+  </div>
+
+  <!-- Assistive Devices / Informational Section -->
+  <section class="info-section" id="devices">
+    <h2>🩺 Assistive Devices for Breathing</h2>
+    <div class="info-cards">
+      <div class="card">
+        <h3>CPAP</h3>
+        <p>Continuous Positive Airway Pressure machine — delivers constant pressure to keep airways open, especially during sleep. Useful for obstructive sleep disorders.</p>
+      </div>
+      <div class="card">
+        <h3>BiPAP</h3>
+        <p>Bi‑level Positive Airway Pressure provides different pressures for inhalation and exhalation. Helpful for muscles weakened over time, or when breathing is shallow.</p>
+      </div>
+	  <div class="card">
+  <h3>Smart Breathing Trackers</h3>
+  <p>New wearables track your breathing pattern and alert you in real-time for irregularities or missed breaths during meditation or sleep.</p>
+</div>
+
+      <div class="card">
+        <h3>Nighttime Ventilation Support</h3>
+        <p>For nocturnal hypoventilation — early intervention during sleep. Monitoring sleep quality, oxygen levels, and using ventilatory support as needed.</p>
+      </div>
+      <div class="card">
+        <h3>Daytime Ventilation Aid</h3>
+        <p>Support during waking hours when breathing is labored. Use of non‑invasive ventilation or devices like mouthpieces to assist breathing without full mask or invasive support.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional Resources -->
+  <section class="resources" id="resources">
+    <h2>📚 Resources & Guides</h2>
+    <ul>
+      <li><a href="#">Pulmonary Function Testing – What to Know</a></li>
+      <li><a href="#">Using Assistive Cough Devices During Illness</a></li>
+      <li><a href="#">Respiratory Illness Care At Home</a></li>
+      <li><a href="#">Oxygen Use & Precautions</a></li>
+    </ul>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h4>What if I cannot keep my spine perfectly straight?</h4>
+      <p>Try supportive props like cushions behind your back or sit against a wall. The app will remind you gently rather than harshly.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How do I know which nostril to start with?</h4>
+      <p>Traditional guidance suggests starting on the left) or as guided by your teacher. The app will provide an option to choose or randomize.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Is it safe to breathe this way if I have asthma or lung conditions?</h4>
+      <p>Always consult your health provider. Gentle alternate nostril breathing may help, but modifications may be needed.</p>
+    </div>
+  </section>
+
+</main>
+<section style="text-align: center; padding: 40px 20px; background: #f0fdfc;">
+  <h2 style="color: #00796b;">🧘 Inspiring Words</h2>
+  <blockquote style="font-size: 1.4rem; font-style: italic; color: #444; max-width: 700px; margin: 20px auto;">
+    “Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.” — Thich Nhat Hanh
+  </blockquote>
+</section>
+
+
+<footer id="contact">
+  <p>&copy; 2025 WellnessAI • <a href="#">Privacy</a> • <a href="#">Terms</a> • <a href="#">Contact</a></p>
+</footer>
+
+</body>
+</html>
